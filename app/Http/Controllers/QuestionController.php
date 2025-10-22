@@ -1,10 +1,9 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class QuestionController
+class QuestionController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -27,28 +26,28 @@ class QuestionController
      */
     public function store(Request $request)
     {
-       // dd($request->all());
-
-
-       	$request->validate([
-		    'nama'  => 'required|max:10',
-		    'email' => ['required','email'],
-		    'pertanyaan' => 'required|max:300|min:8',
-		],[
-        'nama.required' => 'Nama tidak boleh kosong',
-        'email.email' => 'Email Tidak valid'
+        //dd($request->all());
+        $request->validate([
+            'nama'       => 'required|max:20',
+            'email'      => ['required', 'email'],
+            'pertanyaan' => 'required|max:300|min:3',
         ]);
 
+        $data['nama']       = $request->nama;
+        $data['email']      = $request->email;
+        $data['pertanyaan'] = $request->pertanyaan;
 
-       $data['nama'] =$request->nama;
-       $data['email'] =$request->email;
-       $data['pertanyaan'] =$request->pertanyaan;
+        //return view('home-question-respon', $data);
 
+        // Redirect ke route yang memiliki alias 'home'
+        return redirect()->route('home')->with('info', 'Terimakasih atas pertanyaannya <b> ' .$data['nama'].'! </b>
+        Silahkan cek email anda di <b>' .$data['email'].'</b> untuk respon lebih lanjut');
 
-      // return view('home-question-respon', $data);
-       //return redirect()->back();
-        return redirect()->route('home')->with('info_terimakasih', 'Terima kasih  atas pertanyaannya <b> '.$data['nama'].'</b>
-        Silahkan cek email anda di <b> '.$data['email'].'</b>  untuk respon lebih lanjut');
+        // //Redirect ke halaman sebelumnya
+        // return redirect()->back();
+
+        // // Redirect ke URL eksternal
+        //  return redirect()->away('https://www.tokopedia.com');
 
     }
 

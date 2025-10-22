@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class MahasiswaController
+class MahasiswaController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -33,21 +33,15 @@ class MahasiswaController
     /**
      * Display the specified resource.
      */
-
-    /*public function show(string $paraml) //memisahkan logika ke dalam Controller,
+    public function show(string $param1)
     {
-        return "Data Mahasiswa: ".$paraml;
-    }*/
-
-     public function show(string $param1) // View akan diakses melalui Controller
-    {
-        if($param1 == 'detail'){
-         return view('halaman-mahasiswa-detail');
-            } else if($param1 == 'profil'){
-        return view('halaman-mahasiswa-profil');
+        if($param1 == 'detail') {
+            return view('halaman-mahasiswa-detail');
+        } else if($param1 == 'profil') {
+            return view('halaman-mahasiswa-profil');
         }
-
     }
+
     /**
      * Show the form for editing the specified resource.
      */

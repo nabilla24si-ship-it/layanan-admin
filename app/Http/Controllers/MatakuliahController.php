@@ -4,45 +4,63 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class MatakuliahController
+class MatakuliahController extends Controller
 {
-    // Menampilkan semua data matakuliah
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
-        return "Menampilkan data matakuliah";
+        //
     }
 
+    /**
+     * Show the form for creating a new resource.
+     */
     public function create()
     {
         //
     }
 
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(Request $request)
     {
-       //
-    }
-
-    // Menampilkan detail matakuliah berdasarkan kode
-    public function show($kode = null)
-    {
-        if ($kode) {
-            return "Anda mengakses matakuliah: " . $kode;
-        }
-        return "Masukkan kode matakuliah!";
-    }
-
-    public function edit($id)
-    {
-        //
-    }
-    public function update(Request $request, $id)
-    {
         //
     }
 
-    public function destroy($id)
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        if($param1 == 'index') {
+            return view('halaman-index-mahasiswa');
+        } 
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
     {
         //
     }
 }
-

@@ -5,54 +5,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Laravel App</title>
-
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/custom-style.css') }}">
-
-
     <style>
         body {
             font-family: 'Arial', sans-serif;
-        }
-
-        /* Navbar */
-        .navbar {
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
         .navbar-brand {
             font-weight: bold;
         }
 
-        /* Hero Section */
+        .navbar {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
         .hero-section {
-            background-color: #3187e9;
+            background-color: #3E97FF;
             color: white;
             padding: 50px 0;
             text-align: center;
         }
 
         .hero-section h1 {
-            font-size: 2.5rem;
-            margin: 0;
+            font-size: 3rem;
         }
 
-        .hero-logo {
-            width: 60px;
-            height: auto;
-            margin-right: 15px;
-            border-radius: 8px;
-        }
-
-        /* Card */
         .card {
             margin-top: 30px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
 
-        /* Footer */
         .footer {
             margin-top: 50px;
             padding: 20px 0;
@@ -72,7 +57,7 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" style="width:40px; height:auto; margin-right:10px;">
+            <img src="{{ asset('assets/images/Tyler.png') }}" alt="Logo">
             <a class="navbar-brand" href="#">My Laravel App</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,10 +65,18 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -91,92 +84,23 @@
 
     <!-- Hero Section -->
     <section class="hero-section">
-        <div class="container d-flex flex-column align-items-center text-center">
-            <div class="d-flex align-items-center justify-content-center">
-                <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" class="hero-logo">
-                <h1>{{ $username }}</h1>
-            </div>
-            <p class="mt-2">{{ $last_login }}</p>
+        <div class="container">
+            <h1 class="display-6 mb-2 font1">{{ $username }} </h1>
+            <p class="lead mb-0">{{ $last_login }} </p>
         </div>
     </section>
 
     <!-- Content Section -->
-    <section id="content" class="container">
+    <section id="content" class="container ">
         <div class="row">
             <div class="col-md-6">
-
-                <!-- Form Pertanyaan -->
-                <div class="card">
-<<<<<<< HEAD
-                            <div class="card-body">
-                <h5 class="card-title">Form Pertanyaan</h5>
-                @if ($errors->any())
-                    <div class="alert alert-danger">
-                        <ul>
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-                        @if (session('info'))
-            <div class="alert alert-info">
-                {!! session('info') !!}
-            </div>
-        @endif
-
-=======
->>>>>>> 191447ef7524e2ac2da021db5534de1de1c57e7f
-                    <div class="card-body">
-                        <h5 class="card-title">Form Pertanyaan</h5>
-
-                        {{-- Notif error --}}
-                        @if ($errors->any())
-                            <div class="alert alert-danger">
-                                <ul>
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
-
-                        {{-- Notif info --}}
-                        @if (session('info_terimakasih'))
-                            <div class="alert alert-info">
-                                {!! session('info_terimakasih') !!}
-                            </div>
-                        @endif
-
-                        <form action="{{ route('question.store') }}" method="POST">
-                            @csrf
-                            <div class="mb-3">
-                                <label for="nama" class="form-label">Nama</label>
-                                <input type="text" class="form-control" id="nama" name="nama" value="{{ old('nama') }}">
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="text" class="form-control" id="email" name="email" value="{{ old('email') }}">
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="pertanyaan" class="form-label">Pertanyaan</label>
-                                <textarea class="form-control" id="pertanyaan" name="pertanyaan" rows="4">{{ old('pertanyaan') }}</textarea>
-                            </div>
-
-                            <button type="submit" class="btn btn-primary">Kirim Pertanyaan</button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- About Card -->
+                {{-- About --}}
                 <div class="card mb-4">
                     <div class="card-body">
                         <h5 class="card-title">About Our Application</h5>
-                        <p class="card-text">
-                            Our application provides a clean and intuitive interface, allowing users to navigate easily and perform tasks efficiently. Built with Laravel and Bootstrap, it offers flexibility and responsiveness.
-                        </p>
+                        <p class="card-text">Our application provides a clean and intuitive interface, allowing users to
+                            navigate easily and perform tasks efficiently. Built with Laravel and Bootstrap, it offers
+                            flexibility and responsiveness.</p>
                         <a href="#" class="btn btn-primary">Explore More</a>
                     </div>
                 </div>
@@ -185,20 +109,22 @@
                 <div class="accordion" id="accordionExample">
                     <div class="accordion-item">
                         <h2 class="accordion-header">
-                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne">
                                 About Us
                             </button>
                         </h2>
-                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                        <div id="collapseOne" class="accordion-collapse collapse show"
+                            data-bs-parent="#accordionExample">
                             <div class="accordion-body">
                                 We are a tech company that specializes in web development solutions.
                             </div>
                         </div>
                     </div>
-
                     <div class="accordion-item">
                         <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseTwo">
                                 Our Services
                             </button>
                         </h2>
@@ -210,7 +136,7 @@
                     </div>
                 </div>
 
-                <!-- Badge, List & Card -->
+                {{-- Badge, List & Card --}}
                 <div class="card">
                     <div class="card-body">
                         <h3 class="h5 mb-3">Badges, List, &amp; Card</h3>
@@ -220,9 +146,9 @@
                             <span class="badge text-bg-danger">Bootstrap</span>
                         </div>
                         <ul class="list-group mb-3">
-                            <li class="list-group-item">Item Satu</li>
-                            <li class="list-group-item">Item Dua</li>
-                            <li class="list-group-item">Item Tiga</li>
+                            @foreach ($list_pendidikan as $item)
+                                <li class="list-group-item">{{ $item }}</li>
+                            @endforeach
                         </ul>
                         <div class="p-3 border rounded">
                             <strong>Div umum</strong> — ini hanya <em>container</em> untuk konten bebas.
@@ -235,8 +161,52 @@
             </div>
 
             <div class="col-md-6">
-                <!-- Alerts -->
                 <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Form Pertanyaan</h5>
+
+
+                        {{-- notif error --}}
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+
+                        {{-- notif info --}}
+                        @if (session('info'))
+                            <div class="alert alert-info">
+                                {!! session('info') !!}
+                            </div>
+                        @endif
+
+
+                        {{-- notif pertanyaan --}}
+                        <form action="{{ route('question.store') }}" method="POST">
+                            @csrf
+                            <div class="mb-3">
+                                <label for="nama" class="form-label">Nama</label>
+                                <input type="text" class="form-control" name="nama">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="text" class="form-control" name="email">
+                            </div>
+                            <div class="mb-3">
+                                <label for="pertanyaan" class="form-label">Pertanyaan</label>
+                                <textarea class="form-control" rows="4" name="pertanyaan"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Kirim Pertanyaan</button>
+                        </form>
+                    </div>
+                </div>
+                {{-- Alerts --}}
+                <div class="card ">
                     <div class="card-body">
                         <h3 class="h5 mb-3">Alerts</h3>
                         <div class="alert alert-primary mb-2">Informational alert</div>
@@ -246,7 +216,7 @@
                     </div>
                 </div>
 
-                <!-- Buttons -->
+                {{-- Buttons --}}
                 <div class="card">
                     <div class="card-body">
                         <h3 class="h5 mb-3">Buttons</h3>
@@ -260,7 +230,7 @@
                     </div>
                 </div>
 
-                <!-- Table -->
+                {{-- Table --}}
                 <div class="card">
                     <div class="card-body">
                         <h3 class="h5 mb-3">Table</h3>
@@ -277,27 +247,27 @@
                                 <tbody>
                                     <tr>
                                         <td>1</td>
-                                        <td>Ani</td>
+                                        <td>Arin</td>
                                         <td>Admin</td>
                                         <td><span class="badge text-bg-success">Active</span></td>
                                     </tr>
                                     <tr>
                                         <td>2</td>
-                                        <td>Budi</td>
+                                        <td>Awa</td>
                                         <td>User</td>
                                         <td><span class="badge text-bg-secondary">Inactive</span></td>
                                     </tr>
                                     <tr>
                                         <td>3</td>
-                                        <td>Cici</td>
+                                        <td>Tipa</td>
                                         <td>Editor</td>
                                         <td><span class="badge text-bg-warning">Pending</span></td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <p class="text-muted small mb-0">
-                            Tambahkan <code>.table-striped</code> atau <code>.table-bordered</code> sesuai kebutuhan.
+                        <p class="text-muted small mb-0">Tambahkan <code>.table-striped</code> atau
+                            <code>.table-bordered</code> sesuai kebutuhan.
                         </p>
                     </div>
                 </div>

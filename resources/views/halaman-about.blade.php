@@ -8,5 +8,3 @@
     <p>Laravel membuat development lebih cepat 🚀</p>
 </body>
 </html>
-
-//view dari halaman about 

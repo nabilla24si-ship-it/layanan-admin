@@ -1,9 +1,7 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
 
 class HomeController extends Controller
 {
@@ -11,11 +9,10 @@ class HomeController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-     {
-        $data['username']        = 'nabilla';
+    {
+        $data['username']        = 'Arin';
         $data['last_login']      = date('Y-m-d H:i:s');
-        $data['list_pendidikan'] = ['SD','SMP','SMA','S1','S2','S3'];
-
+        $data['list_pendidikan'] = ['SD', 'SMP', 'SMA', 'S1', 'S2', 'S3'];
         return view('home', $data);
     }
 

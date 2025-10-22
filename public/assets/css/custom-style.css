@@ -1,19 +1,9 @@
-
-
+/* font  */
 @font-face {
-    font-family: 'OpenSans';
-    src: url('assets/fonts/OpenSans.ttf');
+    font-family: 'LexendDeca';
+    src: url('assets/fonts/LexendDeca.ttf');
 }
 
-.font-OpenSans{
-    font-family: 'OpenSans';
+.font1{
+    font-family: 'MyCustomFont';
 }
-
-.hero-logo {
-    width: 60px;         /* ukuran logo, bisa ubah ke 40–80px sesuai selera */
-    height: auto;
-    border-radius: 8px;  /* opsional, biar sudutnya lembut */
-}
-
-
-
