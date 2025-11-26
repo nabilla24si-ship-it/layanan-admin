@@ -48,9 +48,12 @@ Route::get('dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
 
 
-Route::resource('pelanggan', PelangganController::class);
 
+// User Routes dengan foto profil
 Route::resource('user', UserController::class);
 
-
 Route::resource('products', ProductController::class);
+
+Route::resource('pelanggan', PelangganController::class);
+Route::delete('/pelanggan-file/{id}', [PelangganController::class, 'deleteFile'])
+    ->name('pelanggan.deleteFile');
