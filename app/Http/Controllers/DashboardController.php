@@ -3,62 +3,67 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use App\Models\Warga;
+use App\Models\PermohonanSurat;
+use App\Models\JenisSurat;
 
 class DashboardController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        return view('admin.dashboard');
-    }
+        // Pastikan user terautentikasi
+        $user = Auth::user();
+        
+        if (!$user) {
+            return redirect('/login')->with('error', 'Silakan login terlebih dahulu.');
+        }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+        $data = [];
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        if ($user->isSuperAdmin() || $user->isPetugas()) {
+            // Data untuk Admin/Petugas
+            $data['totalPermohonan'] = PermohonanSurat::count();
+            $data['permohonanPending'] = PermohonanSurat::where('status', 'diajukan')->count(); // Ganti 'pending' dengan 'diajukan'
+            $data['permohonanSelesai'] = PermohonanSurat::where('status', 'selesai')->count();
+            $data['totalWarga'] = Warga::count();
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
+            $data['role'] = $user->isSuperAdmin() ? 'superadmin' : 'petugas';
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
+        } elseif ($user->isWarga()) {
+            // Cari warga berdasarkan user_id
+            $warga = Warga::where('user_id', $user->id)->first();
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+            // Jika belum ada data warga untuk user ini
+            if (!$warga) {
+                $warga = Warga::create([
+                    'user_id' => $user->id,
+                    'nama' => $user->name,
+                    'email' => $user->email,
+                    'no_ktp' => '0000000000000000',
+                    'jenis_kelamin' => 'L',
+                    'agama' => 'Islam',
+                    'pekerjaan' => 'Wiraswasta',
+                    'telp' => '-',
+                ]);
+            }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+            // Query dengan warga_id yang benar
+            $data['permohonanSaya'] = PermohonanSurat::where('pemohon_warga_id', $warga->warga_id)->count();
+            $data['permohonanDiterima'] = PermohonanSurat::where('pemohon_warga_id', $warga->warga_id)
+                ->where('status', 'selesai')->count();
+            $data['permohonanPending'] = PermohonanSurat::where('pemohon_warga_id', $warga->warga_id)
+                ->where('status', 'diajukan')->count(); // Ganti 'pending' dengan 'diajukan'
+
+            $data['role'] = 'warga';
+            $data['warga'] = $warga;
+        } else {
+            // Jika role tidak dikenali, redirect ke login
+            Auth::logout();
+            return redirect('/login')->with('error', 'Role tidak valid.');
+        }
+
+        return view('dashboard', $data);
     }
 }
